@@ -1,0 +1,20 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: servicehub-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: servicehub
+      POSTGRES_PASSWORD: servicehub_dev_password
+      POSTGRES_DB: servicehub
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

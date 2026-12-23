@@ -1,0 +1,25 @@
+enum ServiceDurationUnit {
+  MINUTES
+  HOURS
+  DAYS
+}
+
+model Service {
+  id            Int                  @id @default(autoincrement())
+  name          String
+  description   String?
+  price         Float
+  durationValue Int?
+  durationUnit  ServiceDurationUnit?
+  isActive      Boolean              @default(true)
+  businessId    Int
+  staffServices StaffService[]
+  bookings      Booking[]
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([businessId])
+}

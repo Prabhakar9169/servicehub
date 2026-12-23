@@ -1,0 +1,22 @@
+model Staff {
+  id    Int     @id @default(autoincrement())
+  name  String
+  email String?
+  phone String?
+
+  professionId Int?
+  businessId   Int
+  bookings     Booking[]
+
+  profession Profession? @relation(fields: [professionId], references: [id], onDelete: SetNull)
+  business   Business    @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  staffServices StaffService[]
+
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([businessId])
+  @@index([professionId])
+}

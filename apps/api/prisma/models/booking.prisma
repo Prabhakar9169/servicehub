@@ -1,0 +1,41 @@
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+model Booking {
+  id         Int  @id @default(autoincrement())
+  businessId Int
+  customerId Int
+  serviceId  Int
+  staffId    Int?
+
+  // Booking details
+  startsAt DateTime
+  endsAt   DateTime
+  status   BookingStatus @default(PENDING)
+  notes    String?
+
+  // Service snapshot at booking time
+  serviceName   String
+  servicePrice  Decimal             @db.Decimal(10, 2)
+  durationValue Int
+  durationUnit  ServiceDurationUnit
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  service  Service  @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  staff    Staff?   @relation(fields: [staffId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([businessId, startsAt])
+  @@index([businessId, status])
+  @@index([customerId])
+  @@index([staffId, startsAt])
+  @@index([serviceId])
+}

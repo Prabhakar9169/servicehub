@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.next/
+out/
+.turbo/
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+pnpm-debug.log*
+npm-debug.log*
+
+# Prisma generated client
+apps/api/src/generated/prisma/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Temporary files
+*.tmp
+*.swp
+
+# Deployment credentials
+*.pem
+*.key
+
+# AI assistant generated files
+.agents/
+.claude/
+.windsurf/
+
+# TypeScript build metadata
+*.tsbuildinfo
+
+# Local backup
+apps/web-backup/

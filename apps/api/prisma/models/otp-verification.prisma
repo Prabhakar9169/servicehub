@@ -1,0 +1,24 @@
+enum OtpPurpose {
+  SIGNUP
+  FORGOT_PASSWORD
+  CHANGE_EMAIL
+  CHANGE_PHONE
+}
+
+model OtpVerification {
+  id       Int        @id @default(autoincrement())
+  userId   String
+  purpose  OtpPurpose
+  codeHash String
+
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  verifiedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@index([expiresAt])
+}

@@ -1,0 +1,36 @@
+enum BusinessStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+model Business {
+  id          Int     @id @default(autoincrement())
+  name        String
+  slug        String  @unique
+  description String?
+  email       String?
+  phone       String?
+  website     String?
+
+  gstNumber   String?      @unique
+  state       String?
+  city        String?
+  country     String?
+  postalCode  String?
+  professions Profession[]
+  staff       Staff[]
+
+  timezone String         @default("Asia/Kolkata")
+  currency String         @default("INR")
+  status   BusinessStatus @default(ACTIVE)
+
+  services      Service[]
+  members       BusinessMember[]
+  subscriptions Subscription[]
+  customers     Customer[]
+  bookings      Booking[]
+  payments      Payment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

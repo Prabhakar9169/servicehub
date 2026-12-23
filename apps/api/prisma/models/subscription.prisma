@@ -1,0 +1,54 @@
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  EXPIRED
+}
+
+enum BillingInterval {
+  MONTHLY
+  YEARLY
+}
+
+model Plan {
+  id              Int             @id @default(autoincrement())
+  name            String
+  code            String          @unique
+  description     String?
+  price           Decimal         @db.Decimal(10, 2)
+  currency        String          @default("INR")
+  billingInterval BillingInterval
+  trialDays       Int             @default(14)
+  isActive        Boolean         @default(true)
+
+  subscriptions Subscription[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Subscription {
+  id         String             @id @default(uuid())
+  businessId Int
+  planId     Int
+  status     SubscriptionStatus
+  payments   Payment[]
+
+  startsAt           DateTime  @default(now())
+  trialEndsAt        DateTime?
+  currentPeriodStart DateTime
+  currentPeriodEnd   DateTime?
+
+  cancelledAt DateTime?
+  endedAt     DateTime?
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Restrict)
+  plan     Plan     @relation(fields: [planId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([businessId, status])
+  @@index([planId])
+}
