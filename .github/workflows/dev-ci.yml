@@ -48,5 +48,5 @@ jobs:
           file: apps/web/Dockerfile
           push: ${{ github.event_name == 'push' }}
           build-args: |
-            NEXT_PUBLIC_API_URL=http://localhost:4000
+            NEXT_PUBLIC_API_URL=https://servicehub-dev-api.onrender.com
           tags: ghcr.io/prabhakar9169/servicehub-web:dev

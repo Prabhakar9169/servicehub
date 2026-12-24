@@ -46,7 +46,7 @@ async verifySignupOtp(
   response.cookie('refresh_token', refreshToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     path: '/auth',
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
@@ -64,7 +64,7 @@ async verifySignupOtp(
     response.cookie('refresh_token', refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       path: '/auth',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
@@ -88,7 +88,7 @@ async verifySignupOtp(
     response.cookie('refresh_token', result.refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       path: '/auth',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
@@ -110,7 +110,7 @@ async logout(
   response.clearCookie('refresh_token', {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
     path: '/auth',
   });
 
