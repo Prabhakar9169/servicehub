@@ -15,6 +15,8 @@ export function OwnerHeader() {
   const { data: ownerBusiness } = useMyBusinesses();
   const { data: user } = useCurrentUser();
 
+  console.log("ownerBusiness", ownerBusiness);
+
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const handleLogout = async () => {
@@ -31,7 +33,7 @@ export function OwnerHeader() {
     <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white/80 px-4 backdrop-blur sm:px-6 lg:h-18 lg:px-8">
       <div className="min-w-0">
         <h1 className="truncate text-base font-bold tracking-tight text-slate-900 sm:text-lg lg:text-xl">
-          {ownerBusiness?.[0]?.name || "Owner"}
+          {ownerBusiness?.[0]?.business.name || "Owner"}
         </h1>
 
         <p className="text-xs text-slate-500 lg:text-sm">

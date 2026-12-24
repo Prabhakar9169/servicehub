@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -25,7 +25,7 @@ import { useAuthContext } from "@/features/auth/context/auth-context";
 const OTP_LENGTH = 6;
 const RESEND_DELAY = 300;
 
-export default function VerifyEmailPage() {
+function VerifyEmailContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -345,5 +345,14 @@ export default function VerifyEmailPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+
+export default function VerifyEmailPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <VerifyEmailContent />
+    </Suspense>
   );
 }
