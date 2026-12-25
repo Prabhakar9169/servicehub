@@ -1,4 +1,3 @@
-
 name: ServiceHub DEV CI
 
 on:
@@ -50,3 +49,13 @@ jobs:
           build-args: |
             NEXT_PUBLIC_API_URL=https://servicehub-dev-api.onrender.com
           tags: ghcr.io/prabhakar9169/servicehub-web:dev
+
+      - name: Deploy API to Render
+        if: github.event_name == 'push'
+        run: |
+          curl -fsS -X POST "${{ secrets.RENDER_API_DEPLOY_HOOK }}"
+
+      - name: Deploy Web to Render
+        if: github.event_name == 'push'
+        run: |
+          curl -fsS -X POST "${{ secrets.RENDER_WEB_DEPLOY_HOOK }}"
