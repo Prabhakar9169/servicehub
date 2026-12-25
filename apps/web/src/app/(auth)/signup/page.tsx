@@ -11,6 +11,8 @@ import {
   ShieldCheck,
   Zap,
   Loader2,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -21,6 +23,8 @@ import { useSignup } from "@/features/auth/hooks/use-signup";
 export default function SignupPage() {
   const router = useRouter();
   const signupMutation = useSignup();
+  const [showPassword, setShowPassword] = useState(false);
+const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [error, setError] = useState("");
 
@@ -215,39 +219,80 @@ export default function SignupPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  name="password"
-                  type="password"
-                  placeholder="Create a password"
-                  autoComplete="new-password"
-                  minLength={8}
-                  maxLength={72}
-                  required
-                  disabled={signupMutation.isPending}
-                  className="h-12"
-                />
-                <p className="text-xs text-slate-500">
-                  Use at least 8 characters.
-                </p>
-              </div>
+  <Label htmlFor="password">Password</Label>
 
-              <div className="space-y-2">
-                <Label htmlFor="confirmPassword">Confirm password</Label>
-                <Input
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  type="password"
-                  placeholder="Confirm your password"
-                  autoComplete="new-password"
-                  minLength={8}
-                  maxLength={72}
-                  required
-                  disabled={signupMutation.isPending}
-                  className="h-12"
-                />
-              </div>
+  <div className="relative">
+    <Input
+      id="password"
+      name="password"
+      type={showPassword ? "text" : "password"}
+      placeholder="Create a password"
+      autoComplete="new-password"
+      minLength={8}
+      maxLength={72}
+      required
+      disabled={signupMutation.isPending}
+      className="h-12 pr-12"
+    />
+
+    <button
+      type="button"
+      onClick={() => setShowPassword((prev) => !prev)}
+      disabled={signupMutation.isPending}
+      aria-label={showPassword ? "Hide password" : "Show password"}
+      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900"
+    >
+      {showPassword ? (
+        <EyeOff className="h-5 w-5" />
+      ) : (
+        <Eye className="h-5 w-5" />
+      )}
+    </button>
+  </div>
+
+  <p className="text-xs text-slate-500">
+    Use at least 8 characters.
+  </p>
+</div>
+
+             <div className="space-y-2">
+  <Label htmlFor="confirmPassword">Confirm password</Label>
+
+  <div className="relative">
+    <Input
+      id="confirmPassword"
+      name="confirmPassword"
+      type={showConfirmPassword ? "text" : "password"}
+      placeholder="Confirm your password"
+      autoComplete="new-password"
+      minLength={8}
+      maxLength={72}
+      required
+      disabled={signupMutation.isPending}
+      className="h-12 pr-12"
+    />
+
+    <button
+      type="button"
+      onClick={() =>
+        setShowConfirmPassword((prev) => !prev)
+      }
+      disabled={signupMutation.isPending}
+      aria-label={
+        showConfirmPassword
+          ? "Hide confirm password"
+          : "Show confirm password"
+      }
+      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900"
+    >
+      {showConfirmPassword ? (
+        <EyeOff className="h-5 w-5" />
+      ) : (
+        <Eye className="h-5 w-5" />
+      )}
+    </button>
+  </div>
+</div>
 
               <div className="flex items-start gap-2">
                 <input

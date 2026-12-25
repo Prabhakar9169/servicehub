@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { EmailAlreadyExistsError } from '../errors/email-already-exists.error.js';
 import { Prisma } from '../../generated/prisma/client.js';
@@ -144,19 +144,25 @@ async createUser(data: {
     ) {
       const target = error.meta?.target;
 
-      if (
-        Array.isArray(target) &&
-        target.includes('email')
-      ) {
-        throw new EmailAlreadyExistsError();
+      const fields = Array.isArray(target)
+        ? target.join(' ').toLowerCase()
+        : String(target ?? '').toLowerCase();
+
+      if (fields.includes('email')) {
+        throw new ConflictException(
+          'This email is already registered.',
+        );
       }
 
-      if (
-        Array.isArray(target) &&
-        target.includes('phone')
-      ) {
-        throw new Error('Phone number already registered');
+      if (fields.includes('phone')) {
+        throw new ConflictException(
+          'This phone number is already in use.',
+        );
       }
+
+      throw new ConflictException(
+        'An account with these details already exists.',
+      );
     }
 
     throw error;
