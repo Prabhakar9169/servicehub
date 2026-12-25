@@ -32,6 +32,21 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 
 RUN pnpm --filter web build
 
+# Development
+FROM deps AS development
+
+WORKDIR /app
+
+COPY . .
+
+ENV NODE_ENV=development
+ENV HOSTNAME="0.0.0.0"
+ENV PORT=3000
+
+EXPOSE 3000
+
+CMD ["pnpm", "--filter", "web", "dev", "--hostname", "0.0.0.0"]
+
 # Production
 FROM node:24-bookworm-slim AS runner
 
