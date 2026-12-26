@@ -36,8 +36,8 @@ export function UserWelcomePage() {
   return (
     <main className="relative flex min-h-svh flex-col overflow-hidden bg-[#f8faff] px-4 py-8 text-slate-900 sm:px-8 lg:py-10">
       {/* Background */}
-      <div className="pointer-events-none absolute -left-40 -top-40 size-[450px] rounded-full bg-blue-200/30 blur-[100px]" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 size-[450px] rounded-full bg-indigo-200/30 blur-[100px]" />
+      <div className="pointer-events-none absolute -left-40 -top-40 size-112.5 rounded-full bg-blue-200/30 blur-[100px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 size-112.5 rounded-full bg-indigo-200/30 blur-[100px]" />
 
       <section className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center">
         {/* Brand */}
@@ -221,9 +221,9 @@ export function UserWelcomePage() {
               </div>
 
               {/* Right: Visual Panel */}
-              <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 p-7 text-white sm:p-10 lg:p-12">
-                <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full border-[40px] border-white/5" />
-                <div className="pointer-events-none absolute -bottom-32 -left-24 size-96 rounded-full border-[55px] border-white/5" />
+              <div className="relative flex flex-col justify-between overflow-hidden bg-linear-to-br from-blue-700 via-blue-600 to-indigo-700 p-7 text-white sm:p-10 lg:p-12">
+                <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full border-40 border-white/5" />
+                <div className="pointer-events-none absolute -bottom-32 -left-24 size-96 rounded-full border-55 border-white/5" />
 
                 <div className="relative">
                   <div className="flex size-14 items-center justify-center rounded-2xl border border-white/20 bg-white/10 shadow-lg backdrop-blur-sm">
